@@ -193,6 +193,21 @@ section { padding: 5rem 0; }
 }
 .steps strong { color: var(--white); }
 
+/* ---------- Opening hours & map ---------- */
+.visit-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: stretch; }
+.hours { width: 100%; border-collapse: collapse; margin: 0.5rem 0 1.2rem; }
+.hours td { padding: 0.55rem 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+.hours td:last-child { text-align: right; }
+.hours tr.today td { color: var(--white); font-weight: 800; }
+.open-status { font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 999px; margin-left: 0.4rem; vertical-align: middle; letter-spacing: 0.08em; }
+.open-status.open { background: #2f7d4f; color: #fff; }
+.open-status.closed { background: var(--line); color: var(--muted); }
+.address-line { color: var(--white) !important; font-weight: 600; margin: 0 !important; }
+.map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 360px; }
+.map-wrap iframe { width: 100%; height: 100%; min-height: 360px; border: 0; display: block; filter: grayscale(0.3); }
+.footer-info { color: var(--muted); font-size: 0.85rem; margin-top: 0.8rem; line-height: 1.7; }
+.footer-info strong { color: var(--white); }
+
 /* ---------- Facebook feed ---------- */
 .fb-feed { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .fb-feed iframe { width: 100%; max-width: 500px; background: var(--white); border-radius: var(--radius); }
@@ -219,6 +234,7 @@ section { padding: 5rem 0; }
   .nav-links a { display: block; padding: 1rem 1.25rem; border-top: 1px solid var(--line); }
   .nav-links a[aria-current="page"] { border-bottom: none; color: var(--white); }
   .split { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
   .product-info { padding: 0.8rem 0.9rem 1rem; }
   .product-info h3 { font-size: 0.9rem; }

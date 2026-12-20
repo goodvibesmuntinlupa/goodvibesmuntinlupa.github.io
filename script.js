@@ -124,5 +124,23 @@ if (fbFrame) {
   fbFrame.src = fbFrame.src.replace(/width=\d+/, "width=" + w);
 }
 
+// Opening hours (Philippine time). 0 = Sunday ... 6 = Saturday. null = closed.
+// Times are 24-hour: 13 = 1 PM, 18 = 6 PM, 22 = 10 PM.
+const HOURS = { 0: null, 1: [13, 18], 2: [13, 18], 3: [13, 18], 4: [13, 18], 5: [13, 22], 6: [13, 22] };
+
+const statusEl = document.querySelector("#open-status");
+if (statusEl) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+    .formatToParts(new Date());
+  const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.find(p => p.type === "weekday").value);
+  const hour = Number(parts.find(p => p.type === "hour").value) % 24 + Number(parts.find(p => p.type === "minute").value) / 60;
+  const today = HOURS[day];
+  const open = today && hour >= today[0] && hour < today[1];
+  statusEl.textContent = open ? "OPEN NOW" : "CLOSED NOW";
+  statusEl.className = "open-status " + (open ? "open" : "closed");
+  const row = document.querySelector(`.hours tr[data-day="${day}"]`);
+  if (row) row.classList.add("today");
+}
+
 // Footer year
 document.querySelectorAll(".year").forEach(el => (el.textContent = new Date().getFullYear()));
