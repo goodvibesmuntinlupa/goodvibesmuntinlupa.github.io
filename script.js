@@ -11,12 +11,13 @@
      color    – shirt color for the drawing, only used when there is no photo
      image    – path to a real photo, e.g. "assets/products/black-tee.jpg"
                 Leave it as "" to show a shirt drawing instead.
+     backImage – optional second photo (e.g. the back), shown on hover / tap
      tag      – optional small label like "NEW" or "BESTSELLER"
      featured – true to also show it on the Home page
    ========================================================= */
 const PRODUCTS = [
-  { name: "Good Vibes Bubble Tee", category: "tees",    details: "White · Mint & lilac back print",     price: null, color: "#f2efed", image: "assets/products/goodvibes-tee-white.jpg",    tag: "OFFICIAL", featured: true },
-  { name: "Good Vibes Hoodie",     category: "hoodies", details: "Forest green · Embroidered script logo", price: null, color: "#2f5d3a", image: "assets/products/goodvibes-hoodie-green.jpg", tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes Peace Tee", category: "tees",    details: "White · Peace sign front, bubble logo back", price: 550,  color: "#f2efed", image: "assets/products/goodvibes-tee-white-front.jpg", backImage: "assets/products/goodvibes-tee-white.jpg", tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes Hoodie",    category: "hoodies", details: "Forest green · Embroidered script logo",     price: 1150, color: "#2f5d3a", image: "assets/products/goodvibes-hoodie-green.jpg",    backImage: "",                                         tag: "OFFICIAL", featured: true },
 ];
 
 // Your Facebook Messenger link. Customers tap "Order" and it opens a chat with your page.
@@ -47,7 +48,10 @@ function isLight(hex) {
 
 function productCard(p) {
   const picture = p.image
-    ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+    ? `<img src="${p.image}" alt="${p.name}, front" loading="lazy">` +
+      (p.backImage
+        ? `<img class="back" src="${p.backImage}" alt="${p.name}, back" loading="lazy"><span class="view-hint">Tap to see back</span>`
+        : "")
     : teeDrawing(p.color);
   return `
     <article class="product-card">
@@ -89,6 +93,15 @@ if (shopGrid) {
     });
   });
 }
+
+// Tap a product photo to flip between front and back
+document.addEventListener("click", e => {
+  const box = e.target.closest(".product-image");
+  if (!box || !box.querySelector("img.back")) return;
+  const showing = box.classList.toggle("show-back");
+  const hint = box.querySelector(".view-hint");
+  if (hint) hint.textContent = showing ? "Tap to see front" : "Tap to see back";
+});
 
 // Phone menu button
 const toggle = document.querySelector(".menu-toggle");
