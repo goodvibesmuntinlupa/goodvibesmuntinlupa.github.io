@@ -1,0 +1,112 @@
+/* =========================================================
+   GoodVibes Muntinlupa — site script
+   ---------------------------------------------------------
+   HOW TO EDIT YOUR PRODUCTS
+   Each line in PRODUCTS below is one item. To add a product,
+   copy a line, paste it, and change the details.
+     name     – product name
+     category – "tees", "oversized" or "everyday" (used by Shop filters)
+     price    – number in pesos (sample prices: change to your real ones)
+     color    – shirt color for the drawing (any CSS color)
+     image    – optional: path to a real photo, e.g. "assets/products/black-tee.jpg"
+                Leave it as "" to show the shirt drawing instead.
+     tag      – optional small label like "NEW" or "BESTSELLER"
+     featured – true to also show it on the Home page
+   ========================================================= */
+const PRODUCTS = [
+  { name: "GV Classic Tee",        category: "tees",      price: 450, color: "#111111", image: "", tag: "BESTSELLER", featured: true },
+  { name: "Good Vibes Only Tee",   category: "tees",      price: 450, color: "#f2efed", image: "", tag: "NEW",        featured: true },
+  { name: "Peace Sign Oversized",  category: "oversized", price: 550, color: "#7f7372", image: "", tag: "",           featured: true },
+  { name: "MNT Muntinlupa Tee",    category: "tees",      price: 480, color: "#2b2f36", image: "", tag: "LOCAL",      featured: true },
+  { name: "Confidence Oversized",  category: "oversized", price: 550, color: "#d9d2c8", image: "", tag: "",           featured: false },
+  { name: "Everyday Plain Tee",    category: "everyday",  price: 350, color: "#3d4a3d", image: "", tag: "",           featured: false },
+  { name: "Everyday Plain Tee",    category: "everyday",  price: 350, color: "#5a3a3a", image: "", tag: "",           featured: false },
+  { name: "GV Monogram Oversized", category: "oversized", price: 580, color: "#1c1c1c", image: "", tag: "NEW",        featured: false },
+];
+
+// Your Facebook Messenger link. Customers tap "Order" and it opens a chat with your page.
+const MESSENGER_URL = "https://m.me/goodvibesmuntinlupa";
+
+/* ---------- You usually don't need to edit below this line ---------- */
+
+function teeDrawing(color) {
+  // A simple T-shirt shape with a small "GV" print in the middle
+  const light = isLight(color);
+  const print = light ? "#7f7372" : "#a99d9b";
+  return `
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M62 28 L84 20 Q100 34 116 20 L138 28 L176 52 L160 84 L142 76 L142 178 L58 178 L58 76 L40 84 L24 52 Z"
+            fill="${color}" stroke="${light ? "#cfc8c4" : "#2e2b2b"}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M84 20 Q100 40 116 20" fill="none" stroke="${light ? "#cfc8c4" : "#3a3636"}" stroke-width="3"/>
+      <text x="100" y="112" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="300"
+            font-size="38" fill="${print}">GV</text>
+    </svg>`;
+}
+
+function isLight(hex) {
+  const c = hex.replace("#", "");
+  if (c.length !== 6) return false;
+  const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+  return (r * 299 + g * 587 + b * 114) / 1000 > 150;
+}
+
+function productCard(p) {
+  const picture = p.image
+    ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+    : teeDrawing(p.color);
+  return `
+    <article class="product-card">
+      <div class="product-image">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+        ${picture}
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="meta">Unisex · ${p.category[0].toUpperCase() + p.category.slice(1)}</div>
+        <div class="row">
+          <span class="price">₱${p.price.toLocaleString()}</span>
+          <a class="order-link" href="${MESSENGER_URL}" target="_blank" rel="noopener">Order ✌</a>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderGrid(el, items) {
+  el.innerHTML = items.length
+    ? items.map(productCard).join("")
+    : `<p style="color:var(--muted)">No items here yet — check back soon!</p>`;
+}
+
+// Home page: featured products
+const featuredGrid = document.querySelector("#featured-grid");
+if (featuredGrid) renderGrid(featuredGrid, PRODUCTS.filter(p => p.featured));
+
+// Shop page: all products + filter buttons
+const shopGrid = document.querySelector("#shop-grid");
+if (shopGrid) {
+  renderGrid(shopGrid, PRODUCTS);
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      renderGrid(shopGrid, f === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === f));
+    });
+  });
+}
+
+// Phone menu button
+const toggle = document.querySelector(".menu-toggle");
+const links = document.querySelector(".nav-links");
+if (toggle && links) {
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+}
+
+// Messenger links everywhere use the one URL above
+document.querySelectorAll("[data-messenger]").forEach(a => (a.href = MESSENGER_URL));
+
+// Footer year
+document.querySelectorAll(".year").forEach(el => (el.textContent = new Date().getFullYear()));
