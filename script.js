@@ -108,5 +108,13 @@ if (toggle && links) {
 // Messenger links everywhere use the one URL above
 document.querySelectorAll("[data-messenger]").forEach(a => (a.href = MESSENGER_URL));
 
+// Facebook feed: size it to fit the screen (Facebook draws it at a fixed width)
+const fbFrame = document.querySelector(".fb-feed iframe");
+if (fbFrame) {
+  const w = Math.max(180, Math.min(500, Math.floor(fbFrame.parentElement.clientWidth)));
+  fbFrame.width = w;
+  fbFrame.src = fbFrame.src.replace(/width=\d+/, "width=" + w);
+}
+
 // Footer year
 document.querySelectorAll(".year").forEach(el => (el.textContent = new Date().getFullYear()));
