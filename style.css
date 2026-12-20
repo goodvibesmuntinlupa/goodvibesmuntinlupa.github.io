@@ -188,6 +188,12 @@ section { padding: 5rem 0; }
 }
 .steps strong { color: var(--white); }
 
+/* ---------- Facebook feed ---------- */
+.fb-feed { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.fb-feed iframe { width: 100%; max-width: 500px; background: var(--white); border-radius: var(--radius); }
+.fb-fallback { color: var(--muted); font-size: 0.9rem; text-align: center; }
+.fb-fallback a { color: var(--white); text-decoration: underline; }
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 3rem 0 2rem; margin-top: 3rem; }
 .footer-grid { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
