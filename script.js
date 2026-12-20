@@ -5,23 +5,18 @@
    Each line in PRODUCTS below is one item. To add a product,
    copy a line, paste it, and change the details.
      name     – product name
-     category – "tees", "oversized" or "everyday" (used by Shop filters)
-     price    – number in pesos (sample prices: change to your real ones)
-     color    – shirt color for the drawing (any CSS color)
-     image    – optional: path to a real photo, e.g. "assets/products/black-tee.jpg"
-                Leave it as "" to show the shirt drawing instead.
+     category – "tees" or "hoodies" (must match a filter button in shop.html)
+     details  – short description shown under the name
+     price    – number in pesos, e.g. 450. Use null to show "Message for price".
+     color    – shirt color for the drawing, only used when there is no photo
+     image    – path to a real photo, e.g. "assets/products/black-tee.jpg"
+                Leave it as "" to show a shirt drawing instead.
      tag      – optional small label like "NEW" or "BESTSELLER"
      featured – true to also show it on the Home page
    ========================================================= */
 const PRODUCTS = [
-  { name: "GV Classic Tee",        category: "tees",      price: 450, color: "#111111", image: "", tag: "BESTSELLER", featured: true },
-  { name: "Good Vibes Only Tee",   category: "tees",      price: 450, color: "#f2efed", image: "", tag: "NEW",        featured: true },
-  { name: "Peace Sign Oversized",  category: "oversized", price: 550, color: "#7f7372", image: "", tag: "",           featured: true },
-  { name: "MNT Muntinlupa Tee",    category: "tees",      price: 480, color: "#2b2f36", image: "", tag: "LOCAL",      featured: true },
-  { name: "Confidence Oversized",  category: "oversized", price: 550, color: "#d9d2c8", image: "", tag: "",           featured: false },
-  { name: "Everyday Plain Tee",    category: "everyday",  price: 350, color: "#3d4a3d", image: "", tag: "",           featured: false },
-  { name: "Everyday Plain Tee",    category: "everyday",  price: 350, color: "#5a3a3a", image: "", tag: "",           featured: false },
-  { name: "GV Monogram Oversized", category: "oversized", price: 580, color: "#1c1c1c", image: "", tag: "NEW",        featured: false },
+  { name: "Good Vibes Bubble Tee", category: "tees",    details: "White · Mint & lilac back print",     price: null, color: "#f2efed", image: "assets/products/goodvibes-tee-white.jpg",    tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes Hoodie",     category: "hoodies", details: "Forest green · Embroidered script logo", price: null, color: "#2f5d3a", image: "assets/products/goodvibes-hoodie-green.jpg", tag: "OFFICIAL", featured: true },
 ];
 
 // Your Facebook Messenger link. Customers tap "Order" and it opens a chat with your page.
@@ -62,9 +57,9 @@ function productCard(p) {
       </div>
       <div class="product-info">
         <h3>${p.name}</h3>
-        <div class="meta">Unisex · ${p.category[0].toUpperCase() + p.category.slice(1)}</div>
+        <div class="meta">${p.details || "Unisex"}</div>
         <div class="row">
-          <span class="price">₱${p.price.toLocaleString()}</span>
+          <span class="price">${p.price == null ? "Message for price" : "₱" + p.price.toLocaleString()}</span>
           <a class="order-link" href="${MESSENGER_URL}" target="_blank" rel="noopener">Order ✌</a>
         </div>
       </div>
