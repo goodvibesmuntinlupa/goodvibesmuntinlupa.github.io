@@ -74,7 +74,7 @@ function productCard(p) {
 function renderGrid(el, items) {
   el.innerHTML = items.length
     ? items.map(productCard).join("")
-    : `<p style="color:var(--muted)">No items here yet — check back soon!</p>`;
+    : `<p style="color:var(--muted)">No items here yet. Check back soon!</p>`;
 }
 
 // Home page: featured products
