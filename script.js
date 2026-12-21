@@ -16,8 +16,9 @@
      featured – true to also show it on the Home page
    ========================================================= */
 const PRODUCTS = [
-  { name: "Good Vibes | First Drop", category: "tees",    details: "White · Peace sign front, bubble logo back", price: 550,  color: "#f2efed", image: "assets/products/goodvibes-tee-white-front.jpg", backImage: "assets/products/goodvibes-tee-white.jpg", tag: "OFFICIAL", featured: true },
-  { name: "Good Vibes Official Hoodie", category: "hoodies", details: "Forest green · Embroidered script logo",     price: 1150, color: "#2f5d3a", image: "assets/products/goodvibes-hoodie-green.jpg",    backImage: "",                                         tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes | First Drop", category: "tees",    details: "White · Peace sign front, bubble logo back", price: 550,  color: "#f2efed", image: "assets/products/goodvibes-first-drop-tee-front.jpg", backImage: "assets/products/goodvibes-first-drop-tee-back.jpg", tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes Official Hoodie", category: "hoodies", details: "Forest green · Embroidered script logo",     price: 1150, color: "#2f5d3a", image: "assets/products/goodvibes-official-hoodie-green.jpg",  backImage: "", tag: "OFFICIAL", featured: true },
+  { name: "Good Vibes Official Hoodie", category: "hoodies", details: "Maroon · Embroidered script logo",           price: 1150, color: "#9e2a2b", image: "assets/products/goodvibes-official-hoodie-maroon.jpg", backImage: "", tag: "NEW",      featured: true },
 ];
 
 // Your Facebook Messenger link. Customers tap "Order" and it opens a chat with your page.
